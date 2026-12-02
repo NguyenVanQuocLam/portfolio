@@ -1,8 +1,9 @@
 # Nguyễn Văn Quốc Lâm — Portfolio
 
 A single-page personal portfolio for a Frontend Developer, built with React,
-TypeScript and Vite. The visual direction is light and minimal with an
-interactive swarm cursor as the signature detail.
+TypeScript and Vite. The visual direction is light and minimal, with an
+interactive multi-agent swarm cursor as the signature detail: a small team of
+labelled cursors plans, builds, styles, tests and ships around the real pointer.
 
 ## Stack
 
@@ -56,9 +57,10 @@ All personal content lives in `src/data/`, with English and Vietnamese values
 side by side. Interface copy lives in `src/i18n/translations.ts`. Update those
 files instead of editing copy inside components.
 
-The header language switch updates every visible string, `document.lang`, the
-page title and social metadata. The chosen language is saved in
-`localStorage` under `portfolio-language`; English is the default.
+The header language switch updates every visible string — including the canvas
+agent labels and build tokens — plus `document.lang`, the page title and social
+metadata. The chosen language is saved in `localStorage` under
+`portfolio-language`; English is the default.
 
 ## Deployment (GitHub Pages)
 
@@ -86,6 +88,7 @@ The Vite config uses `base: "./"`, so the build works from a project site
 
 - Keyboard navigation, skip link and visible focus states.
 - The swarm cursor uses `pointer-events: none` and is disabled for coarse
-  pointers. With `prefers-reduced-motion`, it falls back to a lighter trail
-  without orbits, click bursts or connective lines.
+  pointers. With `prefers-reduced-motion`, it shows three calm agent cursors
+  and skips trails, resting pulses, build tokens, click bursts and connective
+  lines.
 - Every section remains readable and usable with animations disabled.
