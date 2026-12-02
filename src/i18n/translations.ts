@@ -89,21 +89,6 @@ export const en = {
   "footer.backToTop": "Back to top",
   "footer.rights": "© {year} {name}. All rights reserved.",
   "footer.builtWith": "Built with React, TypeScript and Vite.",
-  "swarm.plan": "plan",
-  "swarm.build": "build",
-  "swarm.style": "style",
-  "swarm.test": "test",
-  "swarm.ship": "ship",
-  "swarm.plan.scope": "scope",
-  "swarm.plan.flow": "flow",
-  "swarm.build.markup": "<div>",
-  "swarm.build.grid": "grid",
-  "swarm.style.css": "css",
-  "swarm.style.scale": "8pt",
-  "swarm.test.a11y": "a11y",
-  "swarm.test.pass": "pass",
-  "swarm.ship.build": "build",
-  "swarm.ship.ship": "ship",
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -199,21 +184,6 @@ export const vi: Record<TranslationKey, string> = {
   "footer.backToTop": "Về đầu trang",
   "footer.rights": "© {year} {name}. Bảo lưu mọi quyền.",
   "footer.builtWith": "Được xây dựng bằng React, TypeScript và Vite.",
-  "swarm.plan": "kế hoạch",
-  "swarm.build": "xây dựng",
-  "swarm.style": "giao diện",
-  "swarm.test": "kiểm thử",
-  "swarm.ship": "phát hành",
-  "swarm.plan.scope": "phạm vi",
-  "swarm.plan.flow": "luồng",
-  "swarm.build.markup": "<div>",
-  "swarm.build.grid": "lưới",
-  "swarm.style.css": "css",
-  "swarm.style.scale": "8pt",
-  "swarm.test.a11y": "a11y",
-  "swarm.test.pass": "đạt",
-  "swarm.ship.build": "đóng gói",
-  "swarm.ship.ship": "phát hành",
 };
 
 export const translations = { en, vi };
