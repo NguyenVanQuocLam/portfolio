@@ -13,9 +13,10 @@ type BurstParticle = {
 };
 
 /**
- * Canvas-based swarm cursor: one responsive ring plus a chain of trailing
- * particles. Pointer events never reach the canvas, so it stays decorative.
- * Disabled entirely for coarse pointers and reduced-motion users.
+ * Canvas-based swarm cursor: one responsive ring, orbiting satellites and a
+ * chain of trailing particles. Pointer events never reach the canvas, so it
+ * stays decorative. Coarse pointers get no effect; reduced-motion users get a
+ * lighter trail without orbits, bursts or connective lines.
  */
 export function SwarmCursor() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -26,7 +27,9 @@ export function SwarmCursor() {
 
     const finePointer = window.matchMedia("(pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!finePointer.matches || reducedMotion.matches) return;
+    if (!finePointer.matches) return;
+
+    let simplified = reducedMotion.matches;
 
     const context = canvas.getContext("2d");
     if (!context) return;
@@ -54,7 +57,7 @@ export function SwarmCursor() {
       targetY: height / 2,
     };
     const ring = { x: width / 2, y: height / 2 };
-    const trail: TrailPoint[] = Array.from({ length: 16 }, () => ({
+    const trail: TrailPoint[] = Array.from({ length: 22 }, () => ({
       x: width / 2,
       y: height / 2,
     }));
@@ -95,23 +98,23 @@ export function SwarmCursor() {
     };
 
     const spawnBurst = (x: number, y: number) => {
-      for (let index = 0; index < 12; index += 1) {
-        const angle = (Math.PI * 2 * index) / 12 + Math.random() * 0.6;
-        const speed = 1.5 + Math.random() * 2.6;
+      for (let index = 0; index < 18; index += 1) {
+        const angle = (Math.PI * 2 * index) / 18 + Math.random() * 0.6;
+        const speed = 1.5 + Math.random() * 3;
         bursts.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           life: 1,
-          size: 1.4 + Math.random() * 2.2,
+          size: 1.4 + Math.random() * 2.4,
         });
       }
     };
 
     const onPointerDown = (event: PointerEvent) => {
       pressed = true;
-      spawnBurst(event.clientX, event.clientY);
+      if (!simplified) spawnBurst(event.clientX, event.clientY);
     };
 
     const onPointerUp = () => {
@@ -121,6 +124,11 @@ export function SwarmCursor() {
     const hide = () => {
       visible = false;
       canvas.classList.remove("is-active");
+    };
+
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      simplified = event.matches;
+      if (simplified) bursts.length = 0;
     };
 
     const render = () => {
@@ -145,36 +153,74 @@ export function SwarmCursor() {
         leaderY = point.y;
       }
 
+      const trailCount = simplified ? 7 : trail.length;
       const targetScale = pressed ? 0.72 : hovering ? 1.75 : 1;
       ringScale += (targetScale - ringScale) * 0.18;
 
-      for (let index = trail.length - 1; index >= 0; index -= 1) {
+      if (!simplified) {
+        context.beginPath();
+        context.moveTo(pointer.x, pointer.y);
+        for (let index = 0; index < trail.length; index += 1) {
+          context.lineTo(trail[index].x, trail[index].y);
+        }
+        context.strokeStyle = hovering
+          ? "rgba(99, 102, 241, 0.22)"
+          : "rgba(99, 102, 241, 0.13)";
+        context.lineWidth = 1;
+        context.stroke();
+      }
+
+      for (let index = trailCount - 1; index >= 0; index -= 1) {
         const point = trail[index];
-        const progress = 1 - index / trail.length;
-        const radius =
-          (5.4 - (index / trail.length) * 4.1) * (hovering ? 0.8 : 1);
+        const progress = 1 - index / trailCount;
+        const radius = simplified
+          ? 3.8 - (index / trailCount) * 2.9
+          : 5.8 - (index / trailCount) * 4.4;
 
         context.beginPath();
         context.arc(point.x, point.y, Math.max(radius, 0.5), 0, Math.PI * 2);
-        context.fillStyle = `rgba(99, 102, 241, ${0.04 + progress * 0.17})`;
+        context.fillStyle = `rgba(99, 102, 241, ${0.05 + progress * 0.2})`;
         context.fill();
       }
 
-      const baseRadius = 9 * ringScale;
+      const baseRadius = (simplified ? 8 : 9.2) * ringScale;
 
       if (hovering) {
         context.beginPath();
-        context.arc(ring.x, ring.y, baseRadius + 13, 0, Math.PI * 2);
-        context.fillStyle = "rgba(99, 102, 241, 0.07)";
+        context.arc(ring.x, ring.y, baseRadius + 14, 0, Math.PI * 2);
+        context.fillStyle = "rgba(99, 102, 241, 0.08)";
         context.fill();
+      }
+
+      if (!simplified) {
+        const time = performance.now() / 1000;
+
+        for (let index = 0; index < 7; index += 1) {
+          const angle = time * 0.9 + (index * Math.PI * 2) / 7;
+          const orbit = baseRadius + 12 + Math.sin(time * 1.8 + index) * 3.5;
+          const dotRadius = 1.25 + (Math.sin(time * 2.1 + index) + 1) * 0.35;
+
+          context.beginPath();
+          context.arc(
+            ring.x + Math.cos(angle) * orbit,
+            ring.y + Math.sin(angle) * orbit,
+            dotRadius,
+            0,
+            Math.PI * 2,
+          );
+          context.fillStyle = `rgba(99, 102, 241, ${
+            0.2 + (Math.sin(time * 2.1 + index) + 1) * 0.12
+          })`;
+          context.fill();
+        }
       }
 
       context.beginPath();
       context.arc(ring.x, ring.y, baseRadius + 5, 0, Math.PI * 2);
       context.strokeStyle = hovering
-        ? "rgba(99, 102, 241, 0.62)"
-        : "rgba(99, 102, 241, 0.38)";
-      context.lineWidth = 1.2;
+        ? "rgba(99, 102, 241, 0.7)"
+        : "rgba(99, 102, 241, 0.42)";
+      context.lineWidth = hovering ? 1.5 : 1.2;
       context.stroke();
 
       context.beginPath();
@@ -217,6 +263,7 @@ export function SwarmCursor() {
     window.addEventListener("resize", resize);
     document.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
+    reducedMotion.addEventListener("change", onMotionPreferenceChange);
 
     return () => {
       window.cancelAnimationFrame(frame);
@@ -227,6 +274,7 @@ export function SwarmCursor() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("pointerleave", hide);
       window.removeEventListener("blur", hide);
+      reducedMotion.removeEventListener("change", onMotionPreferenceChange);
     };
   }, []);
 

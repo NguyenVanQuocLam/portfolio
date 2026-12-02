@@ -17,7 +17,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   const titleId = `project-${project.slug}-title`;
 
   return (
-    <article className="project-card" aria-labelledby={titleId}>
+    <article
+      className="project-card"
+      data-cursor-hover
+      aria-labelledby={titleId}
+    >
       <div className="project-card__content">
         <p className="project-card__meta">
           <span className="project-card__number">Project {number}</span>

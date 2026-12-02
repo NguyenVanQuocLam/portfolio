@@ -80,5 +80,6 @@ The Vite config uses `base: "./"`, so the build works from a project site
 
 - Keyboard navigation, skip link and visible focus states.
 - The swarm cursor uses `pointer-events: none` and is disabled for coarse
-  pointers and `prefers-reduced-motion`.
+  pointers. With `prefers-reduced-motion`, it falls back to a lighter trail
+  without orbits, click bursts or connective lines.
 - Every section remains readable and usable with animations disabled.
