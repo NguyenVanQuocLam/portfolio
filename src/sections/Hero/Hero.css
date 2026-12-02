@@ -384,7 +384,7 @@
 }
 
 .float-chip--flutter {
-  top: 150px;
+  top: 50px;
   right: -46px;
   --chip-dot: #54c5f8;
   animation-delay: -5s;
