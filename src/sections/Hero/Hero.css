@@ -370,22 +370,22 @@
 }
 
 .float-chip--react {
-  top: 74px;
-  left: -32px;
+  top: 64px;
+  left: -34px;
   --chip-dot: #61dafb;
   animation-delay: -1.4s;
 }
 
 .float-chip--ts {
-  top: 224px;
-  right: -38px;
+  top: 176px;
+  right: -40px;
   --chip-dot: #3178c6;
   animation-delay: -3.2s;
 }
 
 .float-chip--flutter {
-  bottom: 84px;
-  left: -24px;
+  top: 150px;
+  right: -46px;
   --chip-dot: #54c5f8;
   animation-delay: -5s;
 }
