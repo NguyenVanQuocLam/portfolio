@@ -1,5 +1,6 @@
 import { profile } from "../../data/profile";
 import { Reveal } from "../../components/Reveal/Reveal";
+import { useI18n } from "../../i18n";
 import {
   ArrowUpRightIcon,
   FacebookIcon,
@@ -9,6 +10,8 @@ import {
 import "./Contact.css";
 
 export function Contact() {
+  const { t } = useI18n();
+
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
       <div className="container">
@@ -18,18 +21,16 @@ export function Contact() {
           <p className="contact__eyebrow">
             <span>05</span>
             <span className="contact__rule" aria-hidden="true" />
-            Contact
+            {t("contact.eyebrow")}
           </p>
 
           <h2 className="contact__title" id="contact-title">
-            Let&rsquo;s build something <em>together</em>.
+            {t("contact.title.before")}
+            <em>{t("contact.title.accent")}</em>
+            {t("contact.title.after")}
           </h2>
 
-          <p className="contact__lead">
-            I&rsquo;m looking for a Fresher / Junior Frontend Developer role. If
-            you have an opportunity or just want to say hello, my inbox is
-            open.
-          </p>
+          <p className="contact__lead">{t("contact.lead")}</p>
 
           <a className="contact__email" href={`mailto:${profile.email}`}>
             <MailIcon size={20} />
@@ -52,7 +53,9 @@ export function Contact() {
                 <strong>NguyenVanQuocLam</strong>
               </span>
               <ArrowUpRightIcon size={16} className="contact-link__arrow" />
-              <span className="visually-hidden">(opens in a new tab)</span>
+              <span className="visually-hidden">
+                {t("common.opensNewTab")}
+              </span>
             </a>
 
             <a
@@ -69,11 +72,13 @@ export function Contact() {
                 <strong>teddy.lam.04</strong>
               </span>
               <ArrowUpRightIcon size={16} className="contact-link__arrow" />
-              <span className="visually-hidden">(opens in a new tab)</span>
+              <span className="visually-hidden">
+                {t("common.opensNewTab")}
+              </span>
             </a>
           </div>
 
-          <p className="contact__note">Based in Vietnam</p>
+          <p className="contact__note">{t("contact.note")}</p>
         </Reveal>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import { profile } from "../../data/profile";
 import { Reveal } from "../../components/Reveal/Reveal";
+import { useI18n } from "../../i18n";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -11,6 +12,8 @@ import {
 import "./Hero.css";
 
 export function Hero() {
+  const { l, t } = useI18n();
+
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true">
@@ -24,36 +27,37 @@ export function Hero() {
           <Reveal>
             <p className="hero__eyebrow">
               <span className="hero__status-dot" aria-hidden="true" />
-              {profile.availability}
+              {l(profile.availability)}
             </p>
           </Reveal>
 
           <Reveal delay={80}>
             <h1 className="hero__title" id="hero-title">
-              Building <em>modern web</em> experiences with React and
-              TypeScript.
+              {t("hero.title.before")}
+              <em>{t("hero.title.accent")}</em>
+              {t("hero.title.after")}
             </h1>
           </Reveal>
 
           <Reveal delay={160}>
-            <p className="hero__lead">{profile.intro}</p>
+            <p className="hero__lead">{l(profile.intro)}</p>
           </Reveal>
 
           <Reveal delay={240}>
             <div className="hero__actions">
               <a className="button button--primary" href="#projects">
-                View projects
+                {t("hero.viewProjects")}
                 <ArrowRightIcon size={18} />
               </a>
               <a className="button button--ghost" href="#contact">
-                Contact me
+                {t("hero.contactMe")}
               </a>
               <a
                 className="icon-button"
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub profile (opens in a new tab)"
+                aria-label={t("hero.githubAria")}
               >
                 <GitHubIcon size={20} />
               </a>
@@ -64,17 +68,17 @@ export function Hero() {
             <div className="hero__meta">
               <span>
                 <MapPinIcon size={15} />
-                {profile.location}
+                {l(profile.location)}
               </span>
               <span className="hero__meta-sep" aria-hidden="true" />
               <span>
                 <GraduationCapIcon size={16} />
-                {profile.education.shortSchool} · {profile.education.major}
+                {profile.education.shortSchool} · {l(profile.education.major)}
               </span>
               <span className="hero__meta-sep" aria-hidden="true" />
               <span>
                 <BriefcaseIcon size={15} />
-                {profile.role} · Fresher
+                {l(profile.role)} · {t("common.fresher")}
               </span>
             </div>
           </Reveal>
@@ -86,9 +90,11 @@ export function Hero() {
               <div className="profile-card__top">
                 <span className="profile-card__status">
                   <span className="hero__status-dot" aria-hidden="true" />
-                  Open to work
+                  {t("hero.openToWork")}
                 </span>
-                <span className="profile-card__tag">Portfolio · 2026</span>
+                <span className="profile-card__tag">
+                  {t("hero.portfolioYear")}
+                </span>
               </div>
 
               <div className="profile-card__avatar" aria-hidden="true">
@@ -102,26 +108,26 @@ export function Hero() {
 
               <h2 className="profile-card__name">{profile.name}</h2>
               <p className="profile-card__role">
-                {profile.role}
+                {l(profile.role)}
                 <span aria-hidden="true"> · </span>
-                {profile.focus}
+                {l(profile.focus)}
               </p>
 
               <dl className="profile-card__meta">
                 <div className="profile-card__row">
-                  <dt>Location</dt>
-                  <dd>{profile.location}</dd>
+                  <dt>{t("hero.location")}</dt>
+                  <dd>{l(profile.location)}</dd>
                 </div>
                 <div className="profile-card__row">
-                  <dt>Education</dt>
+                  <dt>{t("hero.education")}</dt>
                   <dd>
                     {profile.education.shortSchool} ·{" "}
                     {profile.education.period}
                   </dd>
                 </div>
                 <div className="profile-card__row">
-                  <dt>Focus</dt>
-                  <dd>ReactJS · TypeScript</dd>
+                  <dt>{t("hero.focus")}</dt>
+                  <dd>{l(profile.focus)}</dd>
                 </div>
               </dl>
 
@@ -132,10 +138,14 @@ export function Hero() {
                 rel="noopener noreferrer"
               >
                 <GitHubIcon size={17} />
-                <span className="visually-hidden">GitHub profile: </span>
+                <span className="visually-hidden">
+                  {t("hero.githubHidden")}
+                </span>
                 <span>NguyenVanQuocLam</span>
                 <ArrowUpRightIcon size={15} />
-                <span className="visually-hidden">(opens in a new tab)</span>
+                <span className="visually-hidden">
+                  {t("common.opensNewTab")}
+                </span>
               </a>
             </div>
 

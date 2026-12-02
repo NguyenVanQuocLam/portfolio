@@ -1,9 +1,11 @@
 import { profile } from "../../data/profile";
 import { ArrowUpRightIcon, ArrowUpIcon } from "../../components/Icons";
+import { useI18n } from "../../i18n";
 import "./Footer.css";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { t } = useI18n();
 
   return (
     <footer className="footer">
@@ -15,14 +17,16 @@ export function Footer() {
                 {profile.initials}
               </span>
               <span>{profile.name}</span>
-              <span className="visually-hidden">— back to top</span>
+              <span className="visually-hidden">
+                {t("footer.backToTopHidden")}
+              </span>
             </a>
-            <p>Building thoughtful interfaces, one detail at a time.</p>
+            <p>{t("footer.tagline")}</p>
           </div>
 
-          <nav className="footer__nav" aria-label="Footer navigation">
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+          <nav className="footer__nav" aria-label={t("footer.navAria")}>
+            <a href="#projects">{t("footer.projects")}</a>
+            <a href="#contact">{t("footer.contact")}</a>
             <a
               href={profile.github}
               target="_blank"
@@ -30,21 +34,21 @@ export function Footer() {
             >
               GitHub
               <ArrowUpRightIcon size={14} />
-              <span className="visually-hidden">(opens in a new tab)</span>
+              <span className="visually-hidden">
+                {t("common.opensNewTab")}
+              </span>
             </a>
-            <a href={`mailto:${profile.email}`}>Email</a>
+            <a href={`mailto:${profile.email}`}>{t("footer.email")}</a>
             <a href="#home">
-              Back to top
+              {t("footer.backToTop")}
               <ArrowUpIcon size={14} />
             </a>
           </nav>
         </div>
 
         <div className="footer__bottom">
-          <p>
-            © {year} {profile.name}. All rights reserved.
-          </p>
-          <p>Built with React, TypeScript and Vite.</p>
+          <p>{t("footer.rights", { year, name: profile.name })}</p>
+          <p>{t("footer.builtWith")}</p>
         </div>
       </div>
     </footer>

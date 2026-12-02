@@ -1,4 +1,5 @@
 import type { Project } from "../../data/projects";
+import { useI18n } from "../../i18n";
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -15,6 +16,7 @@ type ProjectCardProps = {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const number = String(index + 1).padStart(2, "0");
   const titleId = `project-${project.slug}-title`;
+  const { l, t } = useI18n();
 
   return (
     <article
@@ -24,37 +26,41 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     >
       <div className="project-card__content">
         <p className="project-card__meta">
-          <span className="project-card__number">Project {number}</span>
+          <span className="project-card__number">
+            {t("projects.number", { number })}
+          </span>
           <span className="project-card__dot" aria-hidden="true" />
-          <span>{project.role}</span>
+          <span>{l(project.role)}</span>
         </p>
 
         <h3 className="project-card__title" id={titleId}>
           {project.name}
-          <span>{project.tagline}</span>
+          <span>{l(project.tagline)}</span>
         </h3>
 
-        <p className="project-card__overview">{project.overview}</p>
+        <p className="project-card__overview">{l(project.overview)}</p>
 
         <ul
           className="project-card__features"
-          aria-label={`${project.name} key features`}
+          aria-label={t("projects.featuresAria", { name: project.name })}
         >
           {project.features.map((feature) => (
-            <li className="project-feature" key={feature.title}>
+            <li className="project-feature" key={feature.title.en}>
               <span className="project-feature__check" aria-hidden="true">
                 <CheckIcon size={11} />
               </span>
               <div>
-                <strong>{feature.title}</strong>
-                <span>{feature.detail}</span>
+                <strong>{l(feature.title)}</strong>
+                <span>{l(feature.detail)}</span>
               </div>
             </li>
           ))}
         </ul>
 
         <div className="project-card__stack">
-          <span className="project-card__stack-label">Tech stack</span>
+          <span className="project-card__stack-label">
+            {t("projects.stack")}
+          </span>
           {project.stack.length > 0 ? (
             <ul className="project-card__stack-list">
               {project.stack.map((tech) => (
@@ -65,7 +71,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             </ul>
           ) : (
             <span className="project-card__stack-pending">
-              To be confirmed
+              {t("projects.stackPending")}
             </span>
           )}
         </div>
@@ -77,11 +83,10 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Live demo
+            {t("projects.demo")}
             <ArrowUpRightIcon size={17} />
             <span className="visually-hidden">
-              {" "}
-              for {project.name} (opens in a new tab)
+              {t("projects.demoHidden", { name: project.name })}
             </span>
           </a>
           <a
@@ -91,10 +96,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             rel="noopener noreferrer"
           >
             <GitHubIcon size={17} />
-            Source code
+            {t("projects.source")}
             <span className="visually-hidden">
-              {" "}
-              for {project.name} (opens in a new tab)
+              {t("projects.demoHidden", { name: project.name })}
             </span>
           </a>
         </div>

@@ -43,16 +43,22 @@ src/
 │   ├── SectionHeading/
 │   ├── SwarmCursor/      # Canvas-based cursor swarm
 │   └── Icons.tsx
-├── data/                 # Typed profile, skills and project content
+├── data/                 # Typed, bilingual profile, skills and project content
 ├── hooks/                # Active section + reveal hooks
+├── i18n/                 # English/Vietnamese dictionaries and language context
 ├── sections/             # Hero, About, Skills, Projects, Education, Contact
 ├── styles/               # Design tokens and global styles
 ├── App.tsx
 └── main.tsx
 ```
 
-All personal content lives in `src/data/`. Update those files instead of
-editing copy inside components.
+All personal content lives in `src/data/`, with English and Vietnamese values
+side by side. Interface copy lives in `src/i18n/translations.ts`. Update those
+files instead of editing copy inside components.
+
+The header language switch updates every visible string, `document.lang`, the
+page title and social metadata. The chosen language is saved in
+`localStorage` under `portfolio-language`; English is the default.
 
 ## Deployment (GitHub Pages)
 

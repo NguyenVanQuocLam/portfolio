@@ -7,12 +7,15 @@ import { Skills } from "./sections/Skills/Skills";
 import { Projects } from "./sections/Projects/Projects";
 import { Education } from "./sections/Education/Education";
 import { Contact } from "./sections/Contact/Contact";
+import { useI18n } from "./i18n";
 
 export default function App() {
+  const { t } = useI18n();
+
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to content
+        {t("common.skipToContent")}
       </a>
       <SwarmCursor />
       <Header />

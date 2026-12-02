@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { skillGroups } from "../../data/skills";
 import { Reveal } from "../../components/Reveal/Reveal";
 import { SectionHeading } from "../../components/SectionHeading/SectionHeading";
+import { useI18n } from "../../i18n";
 import {
   CodeIcon,
   DatabaseIcon,
@@ -22,6 +23,8 @@ const GROUP_ICONS: Record<string, IconComponent> = {
 };
 
 export function Skills() {
+  const { l, t } = useI18n();
+
   return (
     <section
       id="skills"
@@ -31,19 +34,22 @@ export function Skills() {
       <div className="container">
         <SectionHeading
           index="02"
-          eyebrow="Skills"
+          eyebrow={t("skills.eyebrow")}
           titleId="skills-title"
           title={
             <>
-              The tools I use to <em>build</em>.
+              {t("skills.title.before")}
+              <em>{t("skills.title.accent")}</em>
+              {t("skills.title.after")}
             </>
           }
-          description="A practical toolkit for frontend work, a little mobile development, and the backend and data services that support real products."
+          description={t("skills.description")}
         />
 
         <div className="skills__grid">
           {skillGroups.map((group, index) => {
             const Icon = GROUP_ICONS[group.id] ?? CodeIcon;
+            const title = l(group.title);
 
             return (
               <Reveal
@@ -56,12 +62,15 @@ export function Skills() {
                     <Icon size={20} />
                   </span>
                   <div>
-                    <h3>{group.title}</h3>
-                    <p>{group.caption}</p>
+                    <h3>{title}</h3>
+                    <p>{l(group.caption)}</p>
                   </div>
                 </div>
 
-                <ul className="skill-card__items" aria-label={`${group.title} technologies`}>
+                <ul
+                  className="skill-card__items"
+                  aria-label={t("skills.technologiesAria", { title })}
+                >
                   {group.items.map((item) => (
                     <li className="skill-chip" key={item}>
                       {item}

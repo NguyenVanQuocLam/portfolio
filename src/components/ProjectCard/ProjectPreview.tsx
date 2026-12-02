@@ -1,3 +1,5 @@
+import { useI18n } from "../../i18n";
+
 type ProjectPreviewProps = {
   variant: "sentinelops" | "taskflow";
 };
@@ -5,6 +7,8 @@ type ProjectPreviewProps = {
 const CHART_BARS = [38, 54, 43, 68, 49, 73, 58, 82, 65, 57, 76, 63];
 
 function SentinelOpsPreview() {
+  const { t } = useI18n();
+
   return (
     <div className="mock mock--sentinelops" aria-hidden="true">
       <div className="mock__bar">
@@ -13,7 +17,9 @@ function SentinelOpsPreview() {
           <i />
           <i />
         </span>
-        <span className="mock__bar-title">sentinelops / fleet overview</span>
+        <span className="mock__bar-title">
+          {t("projects.preview.sentinelops")}
+        </span>
         <span className="mock__bar-badge" />
       </div>
 
@@ -78,6 +84,8 @@ function SentinelOpsPreview() {
 }
 
 function TaskFlowPreview() {
+  const { t } = useI18n();
+
   return (
     <div className="mock mock--taskflow" aria-hidden="true">
       <div className="mock__bar">
@@ -86,7 +94,7 @@ function TaskFlowPreview() {
           <i />
           <i />
         </span>
-        <span className="mock__bar-title">taskflow / board</span>
+        <span className="mock__bar-title">{t("projects.preview.taskflow")}</span>
         <span className="mock__bar-badge" />
       </div>
 
@@ -151,10 +159,12 @@ function TaskFlowPreview() {
 }
 
 export function ProjectPreview({ variant }: ProjectPreviewProps) {
+  const { t } = useI18n();
+
   return (
     <div className="preview">
       {variant === "sentinelops" ? <SentinelOpsPreview /> : <TaskFlowPreview />}
-      <span className="preview__caption">Interface preview</span>
+      <span className="preview__caption">{t("projects.preview.caption")}</span>
     </div>
   );
 }

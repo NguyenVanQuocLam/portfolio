@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "../Icons";
 import { useActiveSection } from "../../hooks/useActiveSection";
+import { useI18n } from "../../i18n";
 import "./Header.css";
 
 const SECTIONS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
+  { id: "home", labelKey: "nav.home" },
+  { id: "about", labelKey: "nav.about" },
+  { id: "skills", labelKey: "nav.skills" },
+  { id: "projects", labelKey: "nav.projects" },
+  { id: "education", labelKey: "nav.education" },
+  { id: "contact", labelKey: "nav.contact" },
 ] as const;
 
 const SECTION_IDS = SECTIONS.map((section) => section.id);
@@ -19,6 +20,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const progressRef = useRef<HTMLSpanElement>(null);
   const activeSection = useActiveSection(SECTION_IDS);
+  const { language, setLanguage, t } = useI18n();
 
   useEffect(() => {
     let frame = 0;
@@ -80,21 +82,17 @@ export function Header() {
       className={`site-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-menu-open" : ""}`}
     >
       <div className="container site-header__inner">
-        <a
-          className="brand"
-          href="#home"
-          onClick={closeMenu}
-        >
+        <a className="brand" href="#home" onClick={closeMenu}>
           <span className="brand__mark" aria-hidden="true">
             QL
           </span>
           <span className="brand__text">
             quốc lâm<span aria-hidden="true">.</span>
           </span>
-          <span className="visually-hidden">— back to top</span>
+          <span className="visually-hidden">{t("header.backToTop")}</span>
         </a>
 
-        <nav className="main-nav" aria-label="Primary navigation">
+        <nav className="main-nav" aria-label={t("header.primaryNav")}>
           <ul>
             {SECTIONS.map((section) => (
               <li key={section.id}>
@@ -105,7 +103,7 @@ export function Header() {
                     activeSection === section.id ? "location" : undefined
                   }
                 >
-                  {section.label}
+                  {t(section.labelKey)}
                 </a>
               </li>
             ))}
@@ -113,11 +111,36 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
+          <div
+            className="language-switch"
+            role="group"
+            aria-label={t("header.language")}
+          >
+            <button
+              className={`language-switch__button${language === "en" ? " is-active" : ""}`}
+              type="button"
+              aria-label="English"
+              aria-pressed={language === "en"}
+              onClick={() => setLanguage("en")}
+            >
+              EN
+            </button>
+            <button
+              className={`language-switch__button${language === "vi" ? " is-active" : ""}`}
+              type="button"
+              aria-label="Tiếng Việt"
+              aria-pressed={language === "vi"}
+              onClick={() => setLanguage("vi")}
+            >
+              VI
+            </button>
+          </div>
+
           <a
             className="button button--primary button--small header-cta"
             href="#contact"
           >
-            Let&rsquo;s talk
+            {t("header.letsTalk")}
             <ArrowUpRightIcon size={16} />
           </a>
           <button
@@ -125,7 +148,9 @@ export function Header() {
             type="button"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              menuOpen ? t("header.closeMenu") : t("header.openMenu")
+            }
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}
@@ -144,7 +169,7 @@ export function Header() {
         className="mobile-nav"
         hidden={!menuOpen}
       >
-        <nav aria-label="Mobile navigation">
+        <nav aria-label={t("header.mobileNav")}>
           <ul>
             {SECTIONS.map((section, index) => (
               <li key={section.id}>
@@ -159,7 +184,7 @@ export function Header() {
                   <span className="mobile-nav__index" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  {section.label}
+                  {t(section.labelKey)}
                 </a>
               </li>
             ))}
@@ -170,7 +195,7 @@ export function Header() {
           href="#contact"
           onClick={closeMenu}
         >
-          Let&rsquo;s talk
+          {t("header.letsTalk")}
           <ArrowUpRightIcon size={17} />
         </a>
       </div>

@@ -1,6 +1,7 @@
 import { profile } from "../../data/profile";
 import { Reveal } from "../../components/Reveal/Reveal";
 import { SectionHeading } from "../../components/SectionHeading/SectionHeading";
+import { useI18n } from "../../i18n";
 import {
   AwardIcon,
   GraduationCapIcon,
@@ -9,6 +10,7 @@ import "./Education.css";
 
 export function Education() {
   const { education, certificate } = profile;
+  const { l, t } = useI18n();
 
   return (
     <section
@@ -19,34 +21,36 @@ export function Education() {
       <div className="container">
         <SectionHeading
           index="04"
-          eyebrow="Education & certificates"
+          eyebrow={t("education.eyebrow")}
           titleId="education-title"
           title={
             <>
-              The foundation <em>behind</em> the work.
+              {t("education.title.before")}
+              <em>{t("education.title.accent")}</em>
+              {t("education.title.after")}
             </>
           }
-          description="A formal background in Information Technology, supported by a cloud computing foundation certificate."
+          description={t("education.description")}
         />
 
         <div className="education__grid">
           <Reveal className="edu-card">
             <div className="edu-card__head">
               <span className="edu-card__badge" aria-hidden="true">
-                UTH
+                {education.shortSchool}
               </span>
               <span className="edu-card__tag">
                 <GraduationCapIcon size={13} />
-                {education.status}
+                {l(education.status)}
               </span>
             </div>
 
-            <h3>{education.school}</h3>
-            <p className="edu-card__major">{education.major}</p>
+            <h3>{l(education.school)}</h3>
+            <p className="edu-card__major">{l(education.major)}</p>
 
             <div className="edu-card__footer">
               <span className="edu-card__period">{education.period}</span>
-              <span className="edu-card__location">Vietnam</span>
+              <span className="edu-card__location">{l(profile.location)}</span>
             </div>
           </Reveal>
 
@@ -58,11 +62,13 @@ export function Education() {
               >
                 <AwardIcon size={21} />
               </span>
-              <span className="edu-card__tag">{certificate.type}</span>
+              <span className="edu-card__tag">{l(certificate.type)}</span>
             </div>
 
-            <h3>{certificate.title}</h3>
-            <p className="edu-card__major">Issued {certificate.date}</p>
+            <h3>{l(certificate.title)}</h3>
+            <p className="edu-card__major">
+              {t("education.issued", { date: l(certificate.date) })}
+            </p>
           </Reveal>
         </div>
       </div>
