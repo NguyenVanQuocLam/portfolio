@@ -3,7 +3,6 @@ import type { LocalizedText } from "../i18n/language";
 export const profile = {
   name: "Nguyễn Văn Quốc Lâm",
   shortName: "Quốc Lâm",
-  initials: "QL",
   role: {
     en: "Frontend Developer",
     vi: "Lập trình viên Frontend",

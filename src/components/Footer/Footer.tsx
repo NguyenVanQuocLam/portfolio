@@ -1,4 +1,5 @@
 import { profile } from "../../data/profile";
+import avatarImage from "../../assets/images/avatar.jpg";
 import { ArrowUpRightIcon, ArrowUpIcon } from "../../components/Icons";
 import { useI18n } from "../../i18n";
 import "./Footer.css";
@@ -14,7 +15,14 @@ export function Footer() {
           <div className="footer__identity">
             <a className="footer__brand" href="#home">
               <span className="footer__mark" aria-hidden="true">
-                {profile.initials}
+                <img
+                  src={avatarImage}
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <span>{profile.name}</span>
               <span className="visually-hidden">

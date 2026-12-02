@@ -27,6 +27,7 @@ export const en = {
   "hero.education": "Education",
   "hero.focus": "Focus",
   "hero.githubHidden": "GitHub profile: ",
+  "hero.photoAlt": "Portrait of Nguyễn Văn Quốc Lâm",
   "about.eyebrow": "About",
   "about.title.before": "Recent graduate, ",
   "about.title.accent": "frontend",
@@ -63,9 +64,11 @@ export const en = {
   "projects.more":
     "More experiments and works in progress live on GitHub.",
   "projects.visitGithub": "Visit my GitHub",
-  "projects.preview.sentinelops": "sentinelops / fleet overview",
-  "projects.preview.taskflow": "taskflow / board",
-  "projects.preview.caption": "Interface preview",
+  "projects.preview.sentinelopsAlt":
+    "SentinelOps fleet management dashboard with device status and telemetry overview.",
+  "projects.preview.taskflowAlt":
+    "TaskFlow task board with tasks organised by status.",
+  "projects.preview.caption": "Project screenshot",
   "education.eyebrow": "Education & certificates",
   "education.title.before": "The foundation ",
   "education.title.accent": "behind",
@@ -122,6 +125,7 @@ export const vi: Record<TranslationKey, string> = {
   "hero.education": "Học vấn",
   "hero.focus": "Trọng tâm",
   "hero.githubHidden": "Hồ sơ GitHub: ",
+  "hero.photoAlt": "Ảnh chân dung Nguyễn Văn Quốc Lâm",
   "about.eyebrow": "Giới thiệu",
   "about.title.before": "Mới tốt nghiệp, ",
   "about.title.accent": "tập trung vào frontend",
@@ -158,9 +162,11 @@ export const vi: Record<TranslationKey, string> = {
   "projects.more":
     "Nhiều thử nghiệm khác và dự án đang phát triển được lưu trên GitHub.",
   "projects.visitGithub": "Xem GitHub của tôi",
-  "projects.preview.sentinelops": "sentinelops / tổng quan đội thiết bị",
-  "projects.preview.taskflow": "taskflow / bảng công việc",
-  "projects.preview.caption": "Bản xem trước giao diện",
+  "projects.preview.sentinelopsAlt":
+    "Bảng điều khiển quản lý đội thiết bị SentinelOps với trạng thái thiết bị và tổng quan dữ liệu telemetry.",
+  "projects.preview.taskflowAlt":
+    "Bảng công việc TaskFlow với các công việc được sắp xếp theo trạng thái.",
+  "projects.preview.caption": "Ảnh chụp dự án",
   "education.eyebrow": "Học vấn & chứng chỉ",
   "education.title.before": "Nền tảng ",
   "education.title.accent": "phía sau",

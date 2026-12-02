@@ -1,6 +1,7 @@
 import { profile } from "../../data/profile";
 import { Reveal } from "../../components/Reveal/Reveal";
 import { useI18n } from "../../i18n";
+import avatarImage from "../../assets/images/avatar.jpg";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -97,13 +98,19 @@ export function Hero() {
                 </span>
               </div>
 
-              <div className="profile-card__avatar" aria-hidden="true">
-                <span className="profile-card__orbit">
+              <div className="profile-card__avatar">
+                <span className="profile-card__orbit" aria-hidden="true">
                   <span className="profile-card__orbit-dot" />
                 </span>
-                <span className="profile-card__monogram">
-                  {profile.initials}
-                </span>
+                <img
+                  className="profile-card__photo"
+                  src={avatarImage}
+                  alt={t("hero.photoAlt")}
+                  width="116"
+                  height="116"
+                  fetchPriority="high"
+                  decoding="async"
+                />
               </div>
 
               <h2 className="profile-card__name">{profile.name}</h2>

@@ -35,6 +35,7 @@ npm run lint
 
 ```text
 src/
+├── assets/images/        # Optimized profile photo and project screenshots
 ├── components/
 │   ├── Footer/
 │   ├── Header/
@@ -72,10 +73,8 @@ The Vite config uses `base: "./"`, so the build works from a project site
 
 ## Content still to be provided
 
-- Profile photo (the current monogram is a placeholder)
 - SentinelOps technology stack
 - TaskFlow technology stack
-- Project screenshots (current panels are labelled interface previews)
 - CV PDF
 - LinkedIn URL
 - English proficiency
